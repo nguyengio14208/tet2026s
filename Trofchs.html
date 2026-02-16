@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hội Xuân Bính Ngọ 2026 - Bản Full</title>
+    <link rel="stylesheet" href="khung.css">
+    <link rel="stylesheet" href="test.css">
+     <link rel="stylesheet" href="footer.css">
+    <style>
+        :root { --do: #ce1f1f; --vang: #ffd700; --nen: #fff5f5; }
+        body { font-family: 'Arial', sans-serif; background: var(--nen); margin: 0; text-align: center; color: #333; }
+        header { background: var(--do); color: var(--vang); padding: 15px; border-bottom: 4px solid var(--vang); }
+        
+        /* Navigation */
+        .tab-container { display: flex; justify-content: center; background: #8b0000; overflow-x: auto; }
+        .tab-btn { padding: 12px 15px; color: white; cursor: pointer; border: none; background: none; font-weight: bold; white-space: nowrap; }
+        .tab-btn.active { background: var(--vang); color: var(--do); }
+
+        .game-section { display: none; padding: 20px; animation: fadeIn 0.4s; }
+        .game-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 2px solid var(--do); }
+        button { background: var(--do); color: var(--vang); border: 1px solid var(--vang); padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; margin: 5px; }
+        canvas { display: block; margin: 15px auto; background: #fffde7; border-radius: 8px; max-width: 100%; height: auto; }
+
+        /* Victory Overlay */
+        #victory-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; flex-direction: column; justify-content: center; align-items: center; color: var(--vang); }
+        
+        /* Puzzle Grid */
+        #puzzle-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 280px; margin: 15px auto; background: var(--do); padding: 8px; border-radius: 8px; }
+        .puzzle-tile { width: 85px; height: 85px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; border-radius: 4px; cursor: pointer; background: var(--vang); color: var(--do); }
+
+        /* Scoreboard */
+        .result-box { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        .sub-box { flex: 1; min-width: 150px; background: #f9f9f9; padding: 10px; border-radius: 8px; font-size: 0.85em; border: 1px solid #ddd; }
+        .card-display {
+    font-size: 30px;
+    background: white;
+    color: black;
+    padding: 10px;
+    border-radius: 5px;
+    min-width: 120px;
+    margin: 10px 0;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Hiệu ứng khi thắng lớn */
+.win-glow {
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #ffd700; }
+    to { box-shadow: 0 0 30px #ffd700; }
+
+    </style>
+</head>
+<body>
+
+<div id="victory-overlay">
+    <h1 id="v-title">CHÚC MỪNG</h1>
+    <p id="v-msg" style="font-size: 1.2rem; color: white;"></p>
+    <button onclick="closeVictory()">NHẬN LỘC</button>
+</div>
+
+<header><h1>🧧 XUÂN BÍNH NGỌ 2026 🧧</h1></header>
+  <div class="flake" style="left:10%; animation-delay:0s;">🌸</div>
+    <div class="flake" style="left:30%; animation-delay:2s;">🌸</div>
+    <div class="flake" style="left:50%; animation-delay:4s;">🌸</div>
+    <div class="flake" style="left:70%; animation-delay:1s;">🌸</div>
+    <div class="flake" style="left:90%; animation-delay:3s;">🌸</div>
+
+<header>
+<div>
+<nav>
+        <a href="Gioi-thieu-tet.html">🏠 Trang Chủ</a>
+        <a href="Phong tục.html">🧧 Phong Tục</a>
+        <a href="Trofchs.html">🎮Trò chơi</a>
+        <a href="amthuc.html">🍚 Ẩm thực</a>
+    </nav>
+</div>
+</header>
+<div id="ads-left" class="ads-side ads-left" style="display: none;">
+    <div class="ads-label">Donate tại</div>
+    <div class="ads-content">
+        <img src="QR.jpg" alt="QR Ads">
+        <div style="font-size: 30px;">🎁</div>
+        <p>LÌ XÌ MAY MẮN</p>
+    </div>
+    <button class="ads-close" onclick="closeAds('ads-left')">×</button>
+</div>
+
+<div id="ads-right" class="ads-side ads-right" style="display: none;">
+    <div class="ads-label">ĐỐI TÁC</div>
+    <div class="ads-content">
+        <div style="font-size: 30px;">🧧</div>
+        <p>MUA 1 TẶNG 1</p>
+        <a href="https://sv2.hoiquan.live/trang-chu" class="ads-link">XEM SHOP</a>
+    </div>
+    <button class="ads-close" onclick="closeAds('ads-right')">×</button>
+</div>
+
+<div class="tab-container">
+    <button class="tab-btn active" onclick="switchTab('tab-gieoque', this)">GIEO QUẺ</button>
+    <button class="tab-btn" onclick="switchTab('tab-vongquay', this)">VÒNG QUAY</button>
+    <button class="tab-btn" onclick="switchTab('tab-hungloc', this)">HỨNG LỘC</button>
+    <button class="tab-btn" onclick="switchTab('tab-xephinh', this)">XẾP HÌNH</button>
+    <button class="tab-btn" onclick="switchTab('tab-baucua', this)">BẦU CUA</button>
+<button class="tab-btn" onclick="switchTab('tab-taixiu', this)">TÀI XỈU</button>
+<button class="tab-btn" onclick="switchTab('t-xizach', this)">xì zách</button>
+</div>
+
+<div id="tab-gieoque" class="game-section active">
+    <div class="card">
+        <div id="que-icon" style="font-size: 70px;">🏺</div>
+        <h2 id="que-res">Thành tâm xin quẻ...</h2>
+        <button onclick="runGieoQue()">XIN QUẺ</button>
+    </div>
+</div>
+
+<div id="tab-vongquay" class="game-section">
+    <div class="card" style="position: relative;">
+        <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 20px solid var(--do);"></div>
+        <canvas id="wheel-cvs" width="300" height="300"></canvas>
+        <button id="spin-btn" onclick="runSpin()">QUAY NGAY</button>
+    </div>
+</div>
+
+<div id="tab-hungloc" class="game-section">
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; font-weight:bold;">
+            <span id="hl-time">30s</span> <span id="hl-score">Điểm: 0</span>
+        </div>
+        <canvas id="hl-cvs" width="350" height="350"></canvas>
+        <button id="hl-start" onclick="runHungLoc()">BẮT ĐẦU</button>
+        <div class="result-box">
+            <div class="sub-box"><b>🏆 KỶ LỤC:</b> <div id="hl-best"></div></div>
+            <div class="sub-box"><b>📜 NHẬT KÝ:</b> <div id="hl-hist"></div></div>
+        </div>
+    </div>
+</div>
+
+<div id="tab-xephinh" class="game-section">
+    <div class="card">
+        <div id="puzzle-board"></div>
+        <button onclick="initPuzzle()">TRỘN BÀI</button>
+    </div>
+</div>
+<div id="tab-baucua" class="game-section">
+    <div class="card">
+        <h2>🎲 Bầu Cua Khai Xuân</h2>
+        <div id="bc-dice-area" style="font-size: 50px; margin: 20px 0; letter-spacing: 15px;">❓ ❓ ❓</div>
+        <div id="bc-result-text" style="font-weight: bold; color: var(--do);">Chọn linh vật may mắn!</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px;">
+            <button onclick="playBauCua(' bầu')">🍐 Bầu</button>
+            <button onclick="playBauCua(' cua')">🦀 Cua</button>
+            <button onclick="playBauCua(' tôm')">🦐 Tôm</button>
+            <button onclick="playBauCua(' cá')">🐟 Cá</button>
+            <button onclick="playBauCua(' gà')">🐓 Gà</button>
+            <button onclick="playBauCua(' nai')">🦌 Nai</button>
+        </div>
+    </div>
+</div>
+
+<div id="tab-taixiu" class="game-section">
+    <div class="card">
+        <h2>🎲 Tài Xỉu May Mắn</h2>
+        <div id="tx-dice-area" style="font-size: 50px; margin: 20px 0;">🎲 🎲 🎲</div>
+        <h3 id="tx-total">Tổng: ?</h3>
+        <div style="display: flex; justify-content: space-around;">
+            <button style="width: 120px; height: 60px; font-size: 1.2rem;" onclick="playTaiXiu('Xỉu')">XỈU<br><small>(4-10)</small></button>
+            <button style="width: 120px; height: 60px; font-size: 1.2rem;" onclick="playTaiXiu('Tài')">TÀI<br><small>(11-17)</small></button>
+        </div>
+        <p id="tx-msg" style="margin-top: 15px; font-weight: bold;"></p>
+    </div>
+</div>
+
+<div id="t-xizach" class="game-section" >
+    <div class="xz-container">
+        <div class="xz-header">
+            <div class="xz-balance-box">
+                💰 Vốn: <b id="xz-balance">1000</b> Xu
+            </div>
+            <h2 style="color: #ffd700; text-shadow: 2px 2px #000;">XÌ DÁCH 2026</h2>
+        </div>
+
+        <div class="game-board">
+            <div class="xz-zone">
+                <div class="label">NHÀ CÁI</div>
+                <div id="xz-dealer-cards" class="xz-cards">🎴 🎴</div>
+                <div id="xz-dealer-info" class="xz-point">? điểm</div>
+            </div>
+
+            <div class="divider-gold"></div>
+
+            <div class="xz-zone">
+                <div id="xz-player-cards" class="xz-cards">🎴 🎴</div>
+                <div id="xz-player-info" class="xz-point">0 điểm</div>
+                <div class="label" style="margin-top:5px;">BẠN</div>
+            </div>
+        </div>
+
+        <div id="xz-msg" class="xz-status-msg">Sẵn sàng sát phạt?</div>
+
+        <div class="xz-controls">
+            <div id="xz-bet-group">
+                <input type="number" id="xz-bet" value="100" min="10" step="10">
+                <button onclick="startGame()" class="btn-start">VÀO VÁN</button>
+            </div>
+            <div id="xz-action-group" style="display: none;">
+                <button onclick="hit()" class="btn-hit">RÚT TIẾP</button>
+                <button onclick="stay()" class="btn-stay">DẰN BÀI</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- HỆ THỐNG ÂM THANH & CHUNG ---
+let aCtx = null;
+function playSound(f, d, t='sine') {
+    if(!aCtx) aCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(aCtx.state === 'suspended') aCtx.resume();
+    let o = aCtx.createOscillator(), g = aCtx.createGain();
+    o.type = t; o.frequency.setValueAtTime(f, aCtx.currentTime);
+    g.gain.setValueAtTime(0.1, aCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, aCtx.currentTime + d);
+    o.connect(g); g.connect(aCtx.destination);
+    o.start(); o.stop(aCtx.currentTime + d);
+}
+
+function switchTab(id, btn) {
+    document.querySelectorAll('.game-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
+
+function showVictory(t, m) {
+    document.getElementById('v-title').innerText = t;
+    document.getElementById('v-msg').innerText = m;
+    document.getElementById('victory-overlay').style.display = 'flex';
+    playSound(880, 0.5);
+}
+function closeVictory() { document.getElementById('victory-overlay').style.display = 'none'; }
+
+// --- 1. GIEO QUẺ ---
+function runGieoQue() {
+    const icon = document.getElementById('que-icon');
+    icon.style.animation = "shake 0.2s infinite";
+    playSound(200, 0.5, 'square');
+    setTimeout(() => {
+        icon.style.animation = "";
+        const list = ["Đại Cát 🧧", "Tài Lộc 💰", "Bình An 🌸", "Như Ý 🎋"];
+        const res = list[Math.floor(Math.random()*list.length)];
+        showVictory("QUẺ XUÂN", res);
+    }, 1000);
+}
+
+// --- 2. VÒNG QUAY ---
+const items = [{t:"10k",c:"#f44336"}, {t:"Thêm lượt",c:"#ff9800"}, {txt:"50k",c:"#f44336"}, {t:"Kẹo",c:"#ff9800"}, {t:"100k",c:"#f44336"}, {t:"20k",c:"#ff9800"}];
+const wCvs = document.getElementById('wheel-cvs'), wCtx = wCvs.getContext('2d');
+let wAngle = 0;
+function drawWheel() {
+    items.forEach((it, i) => {
+        let a = wAngle + i * (Math.PI*2/items.length);
+        wCtx.beginPath(); wCtx.moveTo(150,150);
+        wCtx.arc(150,150,150, a, a + (Math.PI*2/items.length));
+        wCtx.fillStyle = it.c; wCtx.fill(); wCtx.stroke();
+        wCtx.save(); wCtx.translate(150,150); wCtx.rotate(a + Math.PI/items.length);
+        wCtx.fillStyle="#fff"; wCtx.fillText(it.t || "Quà", 80, 5); wCtx.restore();
+    });
+}
+drawWheel();
+function runSpin() {
+    let speed = 0.5;
+    const timer = setInterval(() => {
+        wAngle += speed; speed *= 0.98; drawWheel();
+        if(speed < 0.01) { clearInterval(timer); showVictory("VÒNG QUAY", "Chúc mừng món quà của bạn!"); }
+    }, 30);
+}
+
+// --- 3. HỨNG LỘC & SCOREBOARD ---
+const hCvs = document.getElementById('hl-cvs'), hCtx = hCvs.getContext('2d');
+let hlScore = 0, hlTime = 30, hlRunning = false, hlX = 150, hlItems = [];
+hCvs.onmousemove = (e) => hlX = e.offsetX - 30;
+
+function runHungLoc() {
+    if(hlRunning) return; hlRunning = true; hlScore = 0; hlTime = 30; hlItems = [];
+    document.getElementById('hl-start').style.display = 'none';
+    const loop = setInterval(() => {
+        hCtx.clearRect(0,0,350,350);
+        hCtx.fillStyle="#ce1f1f"; hCtx.fillRect(hlX, 320, 60, 15);
+        if(Math.random() < 0.04) hlItems.push({x: Math.random()*330, y: 0});
+        hlItems.forEach((it, i) => {
+            it.y += 4; hCtx.fillText("🧧", it.x, it.y);
+            if(it.y > 320 && it.x > hlX && it.x < hlX+60) {
+                hlItems.splice(i, 1); hlScore++; playSound(1000, 0.1);
+                document.getElementById('hl-score').innerText = "Điểm: " + hlScore;
+            }
+        });
+        if(hlTime <= 0) {
+            clearInterval(loop); hlRunning = false;
+            document.getElementById('hl-start').style.display = 'inline-block';
+            saveScore(hlScore);
+            showVictory("KẾT THÚC", "Bạn hứng được " + hlScore + " bao!");
+        }
+    }, 1000/60);
+    const tTimer = setInterval(() => {
+        hlTime--; document.getElementById('hl-time').innerText = hlTime+"s";
+        if(hlTime <= 0) clearInterval(tTimer);
+    }, 1000);
+}
+
+function saveScore(s) {
+    let best = JSON.parse(localStorage.getItem('hlBest')) || [];
+    best.push(s); best.sort((a,b)=>b-a);
+    localStorage.setItem('hlBest', JSON.stringify(best.slice(0,3)));
+    let hist = JSON.parse(localStorage.getItem('hlHist')) || [];
+    hist.unshift(s + " bao ("+new Date().toLocaleTimeString()+")");
+    localStorage.setItem('hlHist', JSON.stringify(hist.slice(0,5)));
+    loadHLData();
+}
+function loadHLData() {
+    const b = JSON.parse(localStorage.getItem('hlBest')) || [];
+    const h = JSON.parse(localStorage.getItem('hlHist')) || [];
+    document.getElementById('hl-best').innerHTML = b.map(v => `<div>${v} điểm</div>`).join('');
+    document.getElementById('hl-hist').innerHTML = h.map(v => `<div>${v}</div>`).join('');
+}
+loadHLData();
+
+// --- 4. XẾP HÌNH ---
+let pTiles = [1,2,3,4,5,6,7,8,null];
+function drawPuzzle() {
+    const b = document.getElementById('puzzle-board'); b.innerHTML = '';
+    pTiles.forEach((t, i) => {
+        const d = document.createElement('div'); d.className = 'puzzle-tile';
+        if(t === null) d.style.background = 'none';
+        else { d.innerText = t; d.onclick = () => moveP(i); }
+        b.appendChild(d);
+    });
+}
+function moveP(i) {
+    let empty = pTiles.indexOf(null);
+    if([i-1, i+1, i-3, i+3].includes(empty)) {
+        [pTiles[empty], pTiles[i]] = [pTiles[i], pTiles[empty]];
+        playSound(600, 0.1); drawPuzzle();
+        if(pTiles.join(',') === '1,2,3,4,5,6,7,8,') showVictory("XẾP HÌNH", "Thiên tài!");
+    }
+}
+function initPuzzle() { pTiles.sort(()=>Math.random()-0.5); drawPuzzle(); }
+drawPuzzle();
+// --- 5. BẦU CUA LOGIC ---
+const bcIcons = ["🍐", "🦀", "🦐", "🐟", "🐓", "🦌"];
+const bcNames = [" bầu", " cua", " tôm", " cá", " gà", " nai"];
+
+function playBauCua(userChoice) {
+    const diceArea = document.getElementById('bc-dice-area');
+    const resText = document.getElementById('bc-result-text');
+    
+    // Hiệu ứng lắc
+    diceArea.classList.add('shaking');
+    playSound(400, 0.5, 'square');
+    
+    setTimeout(() => {
+        diceArea.classList.remove('shaking');
+        let results = [];
+        let winCount = 0;
+        
+        for(let i=0; i<3; i++) {
+            let rand = Math.floor(Math.random() * 6);
+            results.push(bcIcons[rand]);
+            if(bcNames[rand] === userChoice) winCount++;
+        }
+        
+        diceArea.innerText = results.join(' ');
+        
+        if(winCount > 0) {
+            showVictory("TRÚNG LỚN!", `Có ${winCount} con ${userChoice.trim()}. Bạn quá đỏ!`);
+        } else {
+            resText.innerText = "Tiếc quá, hụt rồi! Thử lại xem sao?";
+            playSound(150, 0.3, 'sawtooth');
+        }
+    }, 800);
+}
+
+// --- 6. TÀI XỈU LOGIC ---
+const txIcons = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+function playTaiXiu(userPick) {
+    const diceArea = document.getElementById('tx-dice-area');
+    const totalText = document.getElementById('tx-total');
+    const msgText = document.getElementById('tx-msg');
+    
+    playSound(300, 0.5, 'square');
+    
+    setTimeout(() => {
+        let d1 = Math.floor(Math.random() * 6) + 1;
+        let d2 = Math.floor(Math.random() * 6) + 1;
+        let d3 = Math.floor(Math.random() * 6) + 1;
+        let sum = d1 + d2 + d3;
+        let result = (sum >= 11) ? "Tài" : "Xỉu";
+        
+        diceArea.innerText = txIcons[d1] + " " + txIcons[d2] + " " + txIcons[d3];
+        totalText.innerText = `Tổng: ${sum} (${result})`;
+        
+        if(userPick === result) {
+            showVictory("THẮNG RỒI!", `${sum} điểm là ${result}. Tiền vào như nước!`);
+        } else {
+            msgText.innerText = "Sai rồi! Vận may đang ở phía trước...";
+            msgText.style.color = "gray";
+            playSound(100, 0.3, 'sine');
+        }
+    }, 600);
+}
+// 7. xì zách
+
+// --- LOGIC CHUYỂN TRANG ---
+function moTrangXizach() {
+    // Ẩn tất cả các section khác (ví dụ class .game-section)
+    document.querySelectorAll('.game-section').forEach(s => s.style.display = 'none');
+    // Hiện trang xì dách
+    document.getElementById('section-xizach').style.display = 'block';
+}
+
+// --- LOGIC GAME ---
+const AudioFX = {
+    ctx: new (window.AudioContext || window.webkitAudioContext)(),
+    beep(f, d, t = 'sine', v = 0.1) {
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = t; o.frequency.value = f; g.gain.value = v;
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(); o.stop(this.ctx.currentTime + d);
+    },
+    playCard() { this.beep(600, 0.1, 'triangle'); },
+    playWin() { this.beep(523, 0.1); setTimeout(()=>this.beep(784,0.2), 150); },
+    playLose() { this.beep(150, 0.4, 'sawtooth'); }
+};
+
+let xzBalance = parseInt(localStorage.getItem('tet_balance')) || 1000;
+let deck = [], pHand = [], dHand = [], xzGameOver = true;
+
+document.getElementById('xz-balance').innerText = xzBalance;
+
+function startGame() {
+    let bet = parseInt(document.getElementById('xz-bet').value);
+    if (xzBalance < bet) return alert("Bạn không đủ vốn!");
+    
+    xzBalance -= bet;
+    capNhatTien();
+    
+    // Tạo bài
+    const suits = ['♠️','♣️','♦️','♥️'], ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+    deck = [];
+    for(let s of suits) for(let r of ranks) {
+        let v = parseInt(r);
+        if(r === 'A') v = 11; else if(['J','Q','K'].includes(r)) v = 10;
+        deck.push({n: r + s, v: v});
+    }
+    deck.sort(() => Math.random() - 0.5);
+
+    pHand = [deck.pop(), deck.pop()];
+    dHand = [deck.pop(), deck.pop()];
+    xzGameOver = false;
+
+    AudioFX.playCard();
+    document.getElementById('xz-bet-group').style.display = 'none';
+    document.getElementById('xz-action-group').style.display = 'block';
+    document.getElementById('xz-msg').innerText = "Rút thêm hay Dằn bài?";
+    render(false);
+}
+
+function getPts(hand) {
+    let s = hand.reduce((a, b) => a + b.v, 0);
+    let aces = hand.filter(c => c.n.includes('A')).length;
+    while (s > 21 && aces > 0) { s -= 10; aces--; }
+    return s;
+}
+
+function render(all) {
+    document.getElementById('xz-player-cards').innerText = pHand.map(c=>c.n).join(' ');
+    document.getElementById('xz-player-info').innerText = getPts(pHand) + " điểm";
+    if(all) {
+        document.getElementById('xz-dealer-cards').innerText = dHand.map(c=>c.n).join(' ');
+        document.getElementById('xz-dealer-info').innerText = getPts(dHand) + " điểm";
+    } else {
+        document.getElementById('xz-dealer-cards').innerText = dHand[0].n + " 🎴";
+        document.getElementById('xz-dealer-info').innerText = "? điểm";
+    }
+}
+
+function hit() {
+    if(xzGameOver) return;
+    pHand.push(deck.pop());
+    AudioFX.playCard();
+    render(false);
+    if(getPts(pHand) > 21) {
+        AudioFX.playLose();
+        rungManHinh();
+        ketThuc("BẠN QUẮC! Thua ván này.");
+    }
+}
+
+function stay() {
+    if(xzGameOver) return;
+    while(getPts(dHand) < 17) dHand.push(deck.pop());
+    render(true);
+    
+    let pS = getPts(pHand), dS = getPts(dHand), bet = parseInt(document.getElementById('xz-bet').value);
+    if(dS > 21 || pS > dS) {
+        xzBalance += bet * 2;
+        AudioFX.playWin();
+        ketThuc("BẠN THẮNG! Nhận " + (bet*2) + " xu.");
+    } else if(pS < dS) {
+        AudioFX.playLose();
+        rungManHinh();
+        ketThuc("NHÀ CÁI THẮNG! Mất cược.");
+    } else {
+        xzBalance += bet;
+        ketThuc("HÒA NHAU! Hoàn tiền cược.");
+    }
+}
+
+function ketThuc(m) {
+    xzGameOver = true;
+    document.getElementById('xz-msg').innerText = m;
+    document.getElementById('xz-bet-group').style.display = 'block';
+    document.getElementById('xz-action-group').style.display = 'none';
+    capNhatTien();
+}
+
+function capNhatTien() {
+    document.getElementById('xz-balance').innerText = xzBalance;
+    localStorage.setItem('tet_balance', xzBalance);
+}
+
+function rungManHinh() {
+    const el = document.getElementById('section-xizach');
+    el.classList.add('shake');
+    setTimeout(() => el.classList.remove('shake'), 500);
+}
+
+// Hàm đóng quảng cáo
+function closeAds(id) {
+    document.getElementById(id).style.display = 'none';
+    // Sau khi đóng, thiết lập xuất hiện lại sau một khoảng thời gian ngẫu nhiên
+    scheduleNextAds();
+}
+
+// Hàm hiển thị quảng cáo ngẫu nhiên
+function showRandomAds() {
+    const ads = ['ads-left', 'ads-right'];
+    const randomAdId = ads[Math.floor(Math.random() * ads.length)];
+    const adElement = document.getElementById(randomAdId);
+
+    if (adElement) {
+        adElement.style.display = 'block';
+        // Hiệu ứng âm thanh nhẹ khi hiện quảng cáo (tùy chọn)
+        if(typeof beep === "function") beep(440, 0.1); 
+        
+        // Tự động ẩn sau 8 giây nếu người dùng không tương tác
+        setTimeout(() => {
+            adElement.style.display = 'none';
+        }, 10000);
+    }
+}
+
+// Hàm lập lịch cho lần xuất hiện tiếp theo
+function scheduleNextAds() {
+    // Ngẫu nhiên từ 10 đến 20 giây (10000ms - 20000ms)
+    const randomDelay = Math.floor(Math.random() * 10000) + 10000;
+    setTimeout(() => {
+        showRandomAds();
+        scheduleNextAds(); // Lặp lại quy trình
+    }, randomDelay);
+}
+
+// Chạy lần đầu tiên sau khi trang load xong 5 giây
+window.addEventListener('load', () => {
+    setTimeout(scheduleNextAds, 1000);
+});
+
+// Hàm giả định cho nút nhận quà
+function collectGift() {
+    alert("Chúc mừng bạn đã nhận được voucher giảm giá Tết!");
+    closeAds('ads-left');
+}
+
+</script>
+<footer class="tet-footer-full">
+    <div class="footer-main-content">
+        <div class="footer-column brand-info">
+            <h3 class="gold-text">🧧 XUÂN GIÁP NGỌ 2026</h3>
+            <p>Thiết kế bởi: <b>Nhóm 2</b></p>
+        </div>
+
+        <div class="footer-column navigation">
+            <h4 class="gold-text">DANH MỤC</h4>
+            <nav class="footer-nav">
+                <a href="phongtuc.html" onclick="moTrangChu()">Phong tục</a>
+                <a href="trofchs.html" onclick="moTrangXizach()">Trò chơi</a>
+                <a href="amthuc.html" onclick="moTrangJJK()">ẩm thực</a>
+            </nav>
+        </div>
+
+        <div class="footer-column contact-info">
+            <h4 class="gold-text">LIÊN HỆ</h4>
+            <div class="contact-links">
+                <a href="https://facebook.com/yourid" target=" https://www.facebook.com/" class="tag fb-tag">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a href="tel:0123456789" class="tag phone-tag">
+                    <i class="fas fa-phone"></i> 0123.456.789
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p>&copy; 2026 Hội Xuân Giáp Ngọ</p>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tết Nguyên Đán Việt Nam</title>
+     <link rel="stylesheet" href="khung.css">
+     <link rel="stylesheet" href="footer.css">
+    <style>
+        
+        /* HIỆU ỨNG HOA RƠI (CSS Animation) */
+        .flake {
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-play-state: running, running;
+            color: #ff69b4; /* Màu hồng hoa đào */
+        }
+        @keyframes snowflakes-fall { 0% { top: -10%; } 100% { top: 100%; } }
+        @keyframes snowflakes-shake { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(80px); } }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff8f0;
+            color: #333;
+        }
+       header {
+            background: linear-gradient(to right, #c0392b, #e74c3c);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 40px;
+        }
+     
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            padding: 40px 60px;
+        }
+        .section {
+            margin-bottom: 60px;
+        }
+        .section h2 {
+            border-bottom: 4px solid #d0342c;
+            display: inline-block;
+            padding-bottom: 8px;
+            color: #aa1f1f;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .column {
+            flex: 1;
+            min-width: 300px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        .video-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .tet-footer {
+    width: 300%;
+    background: linear-gradient(90deg, #8b0000 0%, #b30000 50%, #8b0000 100%);
+    color: white;
+    border-top: 4px solid #ffd700;
+    padding: 30px 0 10px 0;
+    margin-top: 50px;
+    font-family: 'Arial', sans-serif;
+}
+
+       
+    </style>
+</head>
+<body>
+  <div class="flake" style="left:10%; animation-delay:0s;">🌸</div>
+    <div class="flake" style="left:30%; animation-delay:2s;">🌸</div>
+    <div class="flake" style="left:50%; animation-delay:4s;">🌸</div>
+    <div class="flake" style="left:70%; animation-delay:1s;">🌸</div>
+    <div class="flake" style="left:90%; animation-delay:3s;">🌸</div>
+
+    <header>
+        <h1>🌸 Tết Nguyên Đán Việt Nam 🌸</h1>
+        <p>Hành trình văn hóa & truyền thống lâu đời</p>
+    </header>
+
+<header>
+    <div>
+        <nav>
+        <a href="Gioi-thieu-tet.html">🏠 Trang Chủ</a>
+        <a href="Phong tục.html">🧧 Phong Tục</a>
+        <a href="Trofchs.html">🎮Trò chơi</a>
+        <a href="amthuc.html">🍚 Ẩm thực</a>
+    </nav>
+    </div>
+</header>
+<div>
+    <nav>
+        <a href="#lichsu">Lịch sử</a>
+        <a href="#nguon-goc">Nguồn gốc</a>
+        <a href="#y-nghia">Ý nghĩa</a>
+        <a href="#video">Video</a>
+    </nav>
+</div>
+    <div class="container">
+
+        <!-- Lịch sử Tết -->
+        <div id="lichsu" class="section">
+            <h2>Lịch sử Tết Nguyên Đán</h2>
+            <div class="row">
+                <div class="column">
+                    <p>
+                        Tết Nguyên Đán là lễ hội lớn nhất trong năm của người Việt, đánh dấu
+                        sự khởi đầu của năm mới theo âm lịch. Truyền thống này có từ hàng
+                        ngàn năm, gắn với lịch can chi và quan niệm về sự trở về nguồn cội.
+                    </p>
+                    <p>
+                        Trong ngày Tết, mọi người thường sum họp gia đình, thăm hỏi họ hàng
+                        và thực hiện các nghi lễ đón tài lộc, cầu may mắn cho năm mới.
+                    </p>
+                </div>
+                <div class="column">
+                    <img src="tet 1.jpg" alt="Gia đình đón Tết">
+                </div>
+            </div>
+        </div>
+
+        <!-- Nguồn gốc -->
+        <div id="nguon-goc" class="section">
+            <h2>Nguồn gốc Tết Nguyên Đán</h2>
+            <div class="row">
+                <div class="column">
+                    <img src="tet.jpg" alt="Bánh chưng Tết">
+                </div>
+                <div class="column">
+                    <p>
+                        Nguồn gốc Tết từ nông lịch Á Đông, liên quan đến lễ hội đầu năm
+                        trong văn hóa Trung Hoa cổ đại. Tại Việt Nam, Tết Nguyên Đán trở nên
+                        đặc trưng với các phong tục như gói bánh chưng, chợ Tết, trang trí
+                        hoa đào, hoa mai và lì xì.
+                    </p>
+                    <p>
+                        Tên gọi "Nguyên Đán" nghĩa là "ngày đầu tiên của tháng đầu tiên",
+                        đánh dấu chu kỳ mới theo âm lịch.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ý nghĩa -->
+        <div id="y-nghia" class="section">
+            <h2>Ý nghĩa của Tết</h2>
+            <div class="row">
+                <div class="column">
+                    <p>
+                        Tết không chỉ là dịp nghỉ lễ mà còn là lúc con người suy ngẫm về năm
+                        cũ và đặt niềm tin vào năm mới tươi sáng hơn. Tết là biểu tượng của:
+                    </p>
+                    <ul>
+                        <li>Gia đình sum họp và đoàn viên</li>
+                        <li>Tôn vinh tổ tiên và truyền thống</li>
+                        <li>Khởi đầu mới, cầu mong an khang, thịnh vượng</li>
+                        <li>Lan tỏa tình yêu thương và lòng biết ơn</li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <img src="tet 2.jpg" alt="Hoa mai ngày Tết">
+                </div>
+            </div>
+        </div>
+
+       <div id="video" class="section">
+    <h2>Video Tết Nguyên Đán</h2>
+
+    <div class="video-container">
+        <video width="640" height="360" controls>
+            <source src="videoplayback.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+<footer class="tet-footer">
+    <div class="footer-main-content">
+        <div class="footer-column brand-info">
+            <h3 class="gold-text">🧧 XUÂN GIÁP NGỌ 2026</h3>
+            <p>Thiết kế bởi: <b>Nhóm 2</b></p>
+        </div>
+
+        <div class="footer-column navigation">
+            <h4 class="gold-text">DANH MỤC</h4>
+            <nav class="footer-nav">
+                <a href="phongtuc.html" onclick="moTrangChu()">Phong tục</a>
+                <a href="trofchs.html" onclick="moTrangXizach()">Trò chơi</a>
+                <a href="amthuc.html" onclick="moTrangJJK()">ẩm thực</a>
+            </nav>
+        </div>
+
+        <div class="footer-column contact-info">
+            <h4 class="gold-text">LIÊN HỆ</h4>
+            <div class="contact-links">
+                <a href="https://facebook.com/yourid" target=" https://www.facebook.com/" class="tag fb-tag">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a href="tel:0123456789" class="tag phone-tag">
+                    <i class="fas fa-phone"></i> 0123.456.789
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p>&copy; 2026 Hội Xuân Giáp Ngọ</p>
+    </div>
+</footer>
+</body>
+</html>

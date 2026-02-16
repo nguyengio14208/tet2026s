@@ -1,0 +1,97 @@
+/* Bao phủ toàn bộ chiều ngang trang web */
+.tet-footer-full {
+    width: 100%;
+    background: linear-gradient(90deg, #8b0000 0%, #b30000 50%, #8b0000 100%);
+    color: white;
+    border-top: 4px solid #ffd700;
+    padding: 30px 0 10px 0;
+    margin-top: 50px;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Container giới hạn nội dung để không bị dính sát mép trên màn hình lớn */
+.footer-main-content {
+    max-width: 1400px; /* Độ rộng tối đa của nội dung */
+    margin: 0 auto;    /* Căn giữa container */
+    padding: 0 40px;   /* Khoảng cách an toàn hai bên */
+    display: flex;
+    justify-content: space-between; /* Đẩy 3 cột ra xa nhau */
+    align-items: flex-start;
+    flex-wrap: wrap;   /* Tự xuống dòng trên di động */
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 280px;  /* Đảm bảo không bị quá hẹp */
+    margin-bottom: 20px;
+}
+
+.gold-text {
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px #000;
+    font-size: 1.2rem;
+}
+
+/* Menu ngang cho Cột 2 */
+.footer-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.footer-nav a:hover {
+    color: #ffd700;
+    transform: translateY(-2px);
+}
+
+/* Nút liên hệ cho Cột 3 */
+.contact-links {
+    display: flex;
+    gap: 15px;
+}
+
+.tag {
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    background: rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+}
+
+.tag:hover {
+    background: #ffd700;
+    color: #8b0000;
+}
+
+/* Thanh bản quyền trải dài */
+.footer-bottom-bar {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+    margin-top: 20px;
+    padding-top: 15px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Hỗ trợ di động */
+@media (max-width: 768px) {
+    .footer-main-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .contact-links {
+        justify-content: center;
+    }
+    .footer-nav a {
+        margin: 0 10px;
+    }
+}

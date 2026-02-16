@@ -1,0 +1,75 @@
+.xz-container {
+    background: radial-gradient(circle, #0a4d21 0%, #052c13 100%);
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 450px;
+    margin: 10px auto;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.xz-balance-box {
+    color: #00ff00; /* Xanh lá sáng */
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0,255,0,0.5);
+    margin-bottom: 10px;
+}
+
+.xz-cards {
+    font-size: 50px;
+    height: 70px;
+    margin: 10px 0;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+}
+
+.xz-point {
+    color: #fff700 !important; /* Vàng rực */
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-shadow: 1px 1px 3px #000;
+}
+
+.xz-status-msg {
+    height: 30px;
+    margin: 15px 0;
+    font-weight: bold;
+    color: #00e5ff;
+}
+
+.divider-gold {
+    border-top: 1px dashed #ffd700;
+    margin: 15px 0;
+    opacity: 0.3;
+}
+
+.xz-controls button {
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    margin: 5px;
+}
+
+.btn-start { background: #ce1f1f; color: white; }
+.btn-hit { background: #2196F3; color: white; }
+.btn-stay { background: #4CAF50; color: white; }
+
+#xz-bet {
+    background: #000;
+    color: #fff;
+    border: 2px solid #ffd700;
+    padding: 8px;
+    width: 70px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.shake { animation: shakeEffect 0.5s; }
+@keyframes shakeEffect {
+    0%, 100% { transform: translate(0,0); }
+    25% { transform: translate(-5px,0); }
+    75% { transform: translate(5px,0); }
+}

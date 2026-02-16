@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ẩm Thực Ngày Tết Việt Nam</title>
+ <link rel="stylesheet" href="khung.css">
+  <link rel="stylesheet" href="footer.css">
+    <style>
+        
+        /* HIỆU ỨNG HOA RƠI (CSS Animation) */
+        .flake {
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-play-state: running, running;
+            color: #ff69b4; /* Màu hồng hoa đào */
+        }
+        @keyframes snowflakes-fall { 0% { top: -10%; } 100% { top: 100%; } }
+        @keyframes snowflakes-shake { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(80px); } }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff2cc;
+        }
+
+        header {
+            background: linear-gradient(to right, #c0392b, #e74c3c);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 40px;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 20px;
+        }
+
+        .food {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .food img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+
+        footer {
+            background-color: #c0392b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .tet-decoration {
+            text-align: center;
+            font-size: 30px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+  <div class="flake" style="left:10%; animation-delay:0s;">🌸</div>
+    <div class="flake" style="left:30%; animation-delay:2s;">🌸</div>
+    <div class="flake" style="left:50%; animation-delay:4s;">🌸</div>
+    <div class="flake" style="left:70%; animation-delay:1s;">🌸</div>
+    <div class="flake" style="left:90%; animation-delay:3s;">🌸</div>
+
+<header>
+    <h1>🌸 Ẩm Thực Ngày Tết Việt Nam 🌸</h1>
+    <p>Những món ăn không thể thiếu trong dịp Tết cổ truyền</p>
+</header>
+<div>
+<nav>
+        <a href="Gioi-thieu-tet.html">🏠 Trang Chủ</a>
+        <a href="Phong tục.html">🧧 Phong Tục</a>
+        <a href="Trofchs.html">🎮Trò chơi</a>
+        <a href="amthuc.html">🍚 Ẩm thực</a>
+    </nav>
+</div>
+</header>
+<div>
+
+<header>
+<nav>
+    <a href="#banhchung">Bánh Chưng</a>
+    <a href="#thitkho">Thịt Kho Tàu</a>
+    <a href="#duahanh">Dưa Hành</a>
+    <a href="#gioxao">Giò Xào</a>
+</nav>
+</header>
+</div>
+
+<section>
+
+    <div class="food" id="banhchung">
+        <h2>1. Bánh Chưng</h2>
+        <p>
+            Ông bà xưa thường có câu: “Thịt mỡ dưa hành, câu đối đỏ/Cây nêu, tràng pháo, bánh chưng xanh”. Bánh chưng là sự kết hợp hài hòa giữa gạo nếp dẻo, đậu xanh ngọt bùi, vị tiêu cay nhẹ, thịt lợn béo ngậy và được gói vuông bằng lá dong tạo nên hương vị ngày Tết không thể lẫn vào đâu được. Ngoài ra, cái khung cảnh ngồi 8-10 giờ đồng hồ để canh nồi bánh chưng đã đi vào tiềm thức của người dân miền Bắc.
+        </p>
+
+        <iframe width="400" height="250" src="banhchung.mp4" title="YouTube video player" allowfullscreen></iframe>
+    </div>
+
+    <div class="food" id="thitkho">
+        <h2>2. Thịt Kho Tàu</h2>
+        <p>
+            Đây là món ăn được dùng nhiều trong bữa cơm gia đình và là một phần không thể thiếu trong các món ăn ngày Tết. Thịt kho tàu là sự kết hợp giữa thịt heo ba chỉ, trứng và nước dừa rất ngon và hấp dẫn. 
+        </p>
+        <img src="https://cdn.nguyenkimmall.com/images/companies/_1/tin-tuc/kinh-nghiem-meo-hay/n%E1%BA%A5u%20%C4%83n/mon-an-ngay-tet-mien-nam-1.jpg" alt="Thịt kho tàu">
+
+    </div>
+
+    <div class="food" id="duahanh">
+        <h2>3. Dưa Hành</h2>
+        
+        <p>
+            Dưa hành là một món ăn dân dã nhưng lại rất đặc biệt trong những món ăn ngày Tết của người Bắc. Món ăn này có vị chua, cay nhẹ được dùng để ăn kèm với bánh chưng hoặc thịt đông rất ngon. Dưa chua được xem là món ngon ngày Tết chống ngán vô cùng hữu hiệu mà bạn cần biết. 
+        </p>
+        <img src="https://cdn.nguyenkimmall.com/images/companies/_1/tin-tuc/kinh-nghiem-meo-hay/n%E1%BA%A5u%20%C4%83n/mon-an-ngay-tet-mien-bac-3.jpg" alt="Dưa hành">
+      
+    </div>
+
+    <div class="food" id="gioxao">
+        <h2>4. Giò Xào</h2>
+        <p>
+            Đây là món ăn ngày Tết truyền thống của người miền Bắc và hiện nay đã phổ biến khắp cả nước. Giò xào với thành phần chính là thịt thủ xào chín cùng một số nguyên liệu như mộc nhĩ, muối, hạt nêm, tiêu xay,... rồi gói và nén chặt trong lá chuối.
+        </p>
+
+        <iframe width="400" height="250"
+        src="gioxao.mp4"
+        title="Video làm giò xào"
+        allowfullscreen></iframe>
+    </div>
+
+</section>
+<footer class="tet-footer-full">
+    <div class="footer-main-content">
+        <div class="footer-column brand-info">
+            <h3 class="gold-text">🧧 XUÂN GIÁP NGỌ 2026</h3>
+            <p>Thiết kế bởi: <b>Nhóm 2</b></p>
+        </div>
+
+        <div class="footer-column navigation">
+            <h4 class="gold-text">DANH MỤC</h4>
+            <nav class="footer-nav">
+                <a href="phongtuc.html" onclick="moTrangChu()">Phong tục</a>
+                <a href="trofchs.html" onclick="moTrangXizach()">Trò chơi</a>
+                <a href="amthuc.html" onclick="moTrangJJK()">ẩm thực</a>
+            </nav>
+        </div>
+
+        <div class="footer-column contact-info">
+            <h4 class="gold-text">LIÊN HỆ</h4>
+            <div class="contact-links">
+                <a href="https://facebook.com/yourid" target=" https://www.facebook.com/" class="tag fb-tag">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a href="tel:0123456789" class="tag phone-tag">
+                    <i class="fas fa-phone"></i> 0123.456.789
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p>&copy; 2026 Hội Xuân Giáp Ngọ</p>
+    </div>
+</footer>
+
+</body>
+</html>
